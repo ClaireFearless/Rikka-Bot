@@ -1,4 +1,4 @@
-import moment from 'moment-timezone';
+    import moment from 'moment-timezone';
 import config from '../../config.js';
 import { sendListMessage } from '../../libs/baileys-utils.js';
 
@@ -215,18 +215,34 @@ export default {
             ? `${config.BOT_NAME || 'Ryzumi Bot'} • ${config.SOC_GITHUB}`
             : (config.BOT_NAME || 'Ryzumi Bot');
 
-        await sendListMessage(
-            sock,
-            msgData.remoteJid,
-            {
-                title: config.BOT_NAME || 'Ryzumi Starlette',
-                body: menuText.trim(),
-                footer: footerText,
-                buttonText,
-                sections,
-                mentions: [msgData.senderJid]
-            },
-            { quoted: m }
-        );
+                        const payload = {
+            title: config.BOT_NAME || 'Ryzumi Starlette',
+            body: menuText.trim(),
+            footer: footerText,
+            buttonText,
+            sections,
+            mentions: [msgData.senderJid]
+        };
+
+        if (!rawArg0) {
+            // Menu utama: banner + teks + tombol dalam 1 pesan
+            await sock.sendMessage(
+                msgData.remoteJid,
+                {
+                    interactive: {
+                        header: { image: { url: './assets/images/banner_menu.jpg' } },
+                        body: payload.body,
+                        footer: payload.footer,
+                        nativeFlow: {
+                            buttons: [{ type: 'single_select', title: buttonText, sections }]
+                        }
+                    },
+                    mentions: payload.mentions
+                },
+                { quoted: m }
+            );
+        } else {
+            await sendListMessage(sock, msgData.remoteJid, payload, { quoted: m });
+        }
     }
 };
