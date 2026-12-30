@@ -4,6 +4,7 @@
   "description": "Whatsapp bot using Whiskeysocket Baileys",
   "license": "MIT",
   "author": "ShirokamiRyzen",
+  "contributors": ["ClaireFearless"],
   "type": "module",
   "main": "index.js",
   "scripts": {

@@ -9,3 +9,4 @@
 /plugins/owner/owner-ryzumiapi-ip.js
 /databases/backups/*
 /graphify-out/****-**-**
+/databases/*.sqlite
