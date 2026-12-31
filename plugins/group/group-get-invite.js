@@ -21,7 +21,7 @@ const plugin = {
             }, { quoted: m });
         } catch (error) {
             console.error(error);
-            await msgData.reply('Aduhh, Ryzumi gagal ambil link grupnya... Gomen ne~ (╥﹏╥)');
+            await msgData.reply('Aduhh, Rikka gagal ambil link grupnya... Gomen ne~ (╥﹏╥)');
         }
     }
 };

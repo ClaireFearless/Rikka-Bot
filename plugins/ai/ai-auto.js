@@ -3,7 +3,7 @@ import { handleAutoAi } from '../../libs/autoAiHandler.js';
 export default {
     command: ['ai'],
     category: 'ai',
-    description: 'Bertanya atau merespon secara otomatis dengan Auto AI (Ryzumi Starlette)',
+    description: 'Bertanya atau merespon secara otomatis dengan Auto AI (Rikka Inohana)',
     isRegistered: false,
     isLimit: false,
     async execute(sock, m, msgData, user, group, plugins) {
@@ -24,7 +24,7 @@ export default {
 
         if (!text) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Sayangku mau tanya apa sama Auto AI Ryzumi? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau perintah dengan *.autoai <teks>*\nAtau aktifkan Auto AI respon pesan biasa dengan perintah *.enable autogpt* yaa~! (๑>ᴗ<๑)`
+                text: `Uwaaa! Sayangku mau tanya apa sama Auto AI Rikka? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau perintah dengan *.autoai <teks>*\nAtau aktifkan Auto AI respon pesan biasa dengan perintah *.enable autogpt* yaa~! (๑>ᴗ<๑)`
             }, { quoted: m });
         }
 

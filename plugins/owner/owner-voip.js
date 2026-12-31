@@ -81,7 +81,7 @@ export default {
                     `• *Token:* \`${link.token}\``;
                 return sendCtaButtons(sock, remoteJid, {
                     body: linkText,
-                    footer: msgData.config?.BOT_NAME || 'Ryzumi Bot',
+                    footer: msgData.config?.BOT_NAME || 'Rikka Inohana',
                     buttons: [
                         { type: 'cta_copy', text: 'Salin Call Link', code: link.url },
                         { type: 'cta_url', text: 'Buka Call Link', url: link.url }

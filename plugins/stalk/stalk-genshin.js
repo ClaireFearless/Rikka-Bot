@@ -51,7 +51,7 @@ export default {
             if (!meta || !meta.uid) {
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maafin Ryzumi kak, UID Genshin Impact \`${uid}\` nggak ketemu.. Cek lagi UID-nya yaa~ (｡T ω T｡)`
+                    text: `Maafin Rikka kak, UID Genshin Impact \`${uid}\` nggak ketemu.. Cek lagi UID-nya yaa~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -148,7 +148,7 @@ export default {
                 react: { text: '❌', key: m.key }
             });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi gagal mengambil data Genshin Impact-nya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
+                text: `Uwaaa gawat! Rikka gagal mengambil data Genshin Impact-nya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
             }, { quoted: m });
         }
     }

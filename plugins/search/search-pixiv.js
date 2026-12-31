@@ -13,7 +13,7 @@ export default {
 
         if (!query) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Kakak mau cari gambar apa di Pixiv? Kasih tahu Ryzumi yaa~ (˶˃ ᵕ ˂˶)\n\nContoh: \`.${msgData.commandName} Nao Tomori\``
+                text: `Uwaaa! Kakak mau cari gambar apa di Pixiv? Kasih tahu Rikka yaa~ (˶˃ ᵕ ˂˶)\n\nContoh: \`.${msgData.commandName} Nao Tomori\``
             }, { quoted: m });
         }
 
@@ -34,7 +34,7 @@ export default {
 
             if (!data || !data.Media || !Array.isArray(data.Media) || data.Media.length < 1) {
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maafin Ryzumi kak, gambar Pixiv yang kakak cari nggak ketemu.. (｡T ω T｡)`
+                    text: `Maafin Rikka kak, gambar Pixiv yang kakak cari nggak ketemu.. (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -84,7 +84,7 @@ export default {
                 react: { text: '❌', key: m.key }
             });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi gagal cari gambar Pixiv-nya kak.. (╥﹏╥)\n\n*Error:* ${error.message || 'Internal Server Error'}`
+                text: `Uwaaa gawat! Rikka gagal cari gambar Pixiv-nya kak.. (╥﹏╥)\n\n*Error:* ${error.message || 'Internal Server Error'}`
             }, { quoted: m });
         }
     }

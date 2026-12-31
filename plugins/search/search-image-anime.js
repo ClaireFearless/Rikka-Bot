@@ -41,7 +41,7 @@ export default {
             if (!data || !data.judul) {
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maafin Ryzumi kak, sumber anime dari gambar itu nggak ketemu.. Coba pakai screenshot anime yang lebih jelas yaa~ (｡T ω T｡)`
+                    text: `Maafin Rikka kak, sumber anime dari gambar itu nggak ketemu.. Coba pakai screenshot anime yang lebih jelas yaa~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -102,7 +102,7 @@ export default {
                 react: { text: '❌', key: m.key }
             });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi gagal mencari sumber animenya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
+                text: `Uwaaa gawat! Rikka gagal mencari sumber animenya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
             }, { quoted: m });
         }
     }

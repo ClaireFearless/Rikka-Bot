@@ -29,7 +29,7 @@ export default {
 
         if (!username) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Kakak mau stalk akun Twitter/X siapa? Kasih tahu Ryzumi username-nya yaa~ (˶˃ ᵕ ˂˶)\n\nContoh:\n• \`.${msgData.commandName} Shirokami_Ryzen\`\n• \`.${msgData.commandName} @Shirokami_Ryzen\``
+                text: `Uwaaa! Kakak mau stalk akun Twitter/X siapa? Kasih tahu Rikka username-nya yaa~ (˶˃ ᵕ ˂˶)\n\nContoh:\n• \`.${msgData.commandName} Shirokami_Ryzen\`\n• \`.${msgData.commandName} @Shirokami_Ryzen\``
             }, { quoted: m });
         }
 
@@ -46,7 +46,7 @@ export default {
             if (!user || !user.screen_name) {
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maafin Ryzumi kak, akun Twitter/X \`@${username}\` nggak ketemu.. Cek lagi username-nya yaa~ (｡T ω T｡)`
+                    text: `Maafin Rikka kak, akun Twitter/X \`@${username}\` nggak ketemu.. Cek lagi username-nya yaa~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -98,7 +98,7 @@ export default {
                 react: { text: '❌', key: m.key }
             });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi gagal mengambil data akun Twitter/X-nya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
+                text: `Uwaaa gawat! Rikka gagal mengambil data akun Twitter/X-nya kak.. (╥﹏╥)\n\n*Error:* ${error.response?.data?.message || error.message || 'Internal Server Error'}`
             }, { quoted: m });
         }
     }

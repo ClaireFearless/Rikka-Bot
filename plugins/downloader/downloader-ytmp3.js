@@ -29,7 +29,7 @@ export default {
             }
 
             if (!data || !data.url) {
-                throw new Error('Yahhh... Link audionya nggak ketemu di server Ryzumi (╥﹏╥)');
+                throw new Error('Yahhh... Link audionya nggak ketemu di server Rikka (╥﹏╥)');
             }
 
             const { title, author, lengthSeconds, views, uploadDate } = data;

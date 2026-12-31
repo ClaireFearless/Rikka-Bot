@@ -202,7 +202,7 @@ export default {
                 pageCmdPrefix: `.menu ${rawArg0} page`
             });
         } else {
-            menuText += `Aduuh! Kategori *${rawArg0}* nggak Ryzumi temukan kak.. (｡T ω T｡)\n\nPilih kategori yang tersedia lewat tombol di bawah yaa~`;
+            menuText += `Aduuh! Kategori *${rawArg0}* nggak Rikka temukan kak.. (｡T ω T｡)\n\nPilih kategori yang tersedia lewat tombol di bawah yaa~`;
             buttonText = 'Pilih Kategori';
             sections = buildPaginatedCategorySections(categories, {
                 page: 1,
@@ -212,11 +212,11 @@ export default {
         }
 
         const footerText = config.SOC_GITHUB
-            ? `${config.BOT_NAME || 'Ryzumi Bot'} • ${config.SOC_GITHUB}`
-            : (config.BOT_NAME || 'Ryzumi Bot');
+            ? `${config.BOT_NAME || 'Rikka Bot'} • ${config.SOC_GITHUB}`
+            : (config.BOT_NAME || 'Rikka Bot');
 
                         const payload = {
-            title: config.BOT_NAME || 'Ryzumi Starlette',
+            title: config.BOT_NAME || 'Rikka Inohana',
             body: menuText.trim(),
             footer: footerText,
             buttonText,

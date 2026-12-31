@@ -41,7 +41,7 @@ export default {
             }
 
             if (isInvalidData(data)) {
-                throw new Error('Yahhh... Link videonya nggak ketemu atau resolusi ini nggak tersedia di server Ryzumi (╥﹏╥)');
+                throw new Error('Yahhh... Link videonya nggak ketemu atau resolusi ini nggak tersedia di server Rikka (╥﹏╥)');
             }
 
             const safeTitle = (data.title || 'video').replace(/[\\/:*?"<>|]/g, '').slice(0, 50);
@@ -68,7 +68,7 @@ export default {
             console.error('YTMP4 Error:', error);
             await msgData.react('❌');
             const errMsg = error.response?.data?.message || error.message;
-            await msgData.reply(`Uwaaa gawat! Ryzumi gagal unduh videonya: ${errMsg}.. (╥﹏╥)`);
+            await msgData.reply(`Uwaaa gawat! Rikka gagal unduh videonya: ${errMsg}.. (╥﹏╥)`);
         }
     }
 };

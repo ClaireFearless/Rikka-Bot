@@ -3,7 +3,7 @@ import { executeAiRequest } from '../../libs/aiModels.js';
 export default {
     command: ['mistral', 'mistralai'],
     category: 'ai',
-    description: 'Bertanya atau berinteraksi dengan Mistral AI (Ryzumi Starlette)',
+    description: 'Bertanya atau berinteraksi dengan Mistral AI (Rikka Inohana)',
     isRegistered: false,
     isLimit: false,
     async execute(sock, m, msgData) {

@@ -32,7 +32,7 @@ export default {
             return sendListMessage(sock, msgData.remoteJid, {
                 title: `Pengaturan Fitur (${action.toUpperCase()})`,
                 body: text.trim(),
-                footer: msgData.config?.BOT_NAME || 'Ryzumi Bot',
+                footer: msgData.config?.BOT_NAME || 'Rikka Bot',
                 buttonText: 'Pilih Fitur',
                 sections: [{ title: 'Daftar Fitur', rows }]
             }, { quoted: m });
@@ -48,12 +48,12 @@ export default {
                 }
                 await group.update({ is_autogpt: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Horeee! Fitur *Auto AI* di grup ini sekarang sudah Ryzumi ${status ? 'aktifkan (merespon pesan biasa)' : 'matikan'} yaa~ (˶˃ ᵕ ˂˶)`
+                    text: `Horeee! Fitur *Auto AI* di grup ini sekarang sudah Rikka ${status ? 'aktifkan (merespon pesan biasa)' : 'matikan'} yaa~ (˶˃ ᵕ ˂˶)`
                 }, { quoted: m });
             } else {
                 await user.update({ is_autogpt: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Selesai! Fitur *Auto AI* untuk chat pribadi kakak sekarang sudah Ryzumi ${status ? 'aktifkan (merespon pesan biasa)' : 'matikan'} yaa~ (๑>ᴗ<๑)`
+                    text: `Selesai! Fitur *Auto AI* untuk chat pribadi kakak sekarang sudah Rikka ${status ? 'aktifkan (merespon pesan biasa)' : 'matikan'} yaa~ (๑>ᴗ<๑)`
                 }, { quoted: m });
             }
         }
@@ -62,7 +62,7 @@ export default {
         if (['public', 'register', 'gconly', 'anticall'].includes(feature)) {
             if (!user.isOwner) {
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maaf ya kak, cuma Owner Ryzumi yang boleh atur fitur *${feature}*~ (｡T ω T｡)`
+                    text: `Maaf ya kak, cuma Owner Rikka yang boleh atur fitur *${feature}*~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -74,22 +74,22 @@ export default {
             if (feature === 'public') {
                 await setting.update({ is_public: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Selesai! Sekarang Ryzumi ${status ? 'bisa diakses semua orang' : 'hanya merespon Owner (Mode Maintenance)'} yaa~ (˶˃ ᵕ ˂˶)`
+                    text: `Selesai! Sekarang Rikka ${status ? 'bisa diakses semua orang' : 'hanya merespon Owner (Mode Maintenance)'} yaa~ (˶˃ ᵕ ˂˶)`
                 }, { quoted: m });
             } else if (feature === 'register') {
                 await setting.update({ is_register: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Selesai! Fitur *registrasi* sekarang sudah Ryzumi ${status ? 'aktifkan (wajib daftar)' : 'matikan (semua bebas akses)'} yaa~ (๑>ᴗ<๑)`
+                    text: `Selesai! Fitur *registrasi* sekarang sudah Rikka ${status ? 'aktifkan (wajib daftar)' : 'matikan (semua bebas akses)'} yaa~ (๑>ᴗ<๑)`
                 }, { quoted: m });
             } else if (feature === 'gconly') {
                 await setting.update({ is_gconly: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Selesai! Mode *Group Only* sekarang sudah Ryzumi ${status ? 'aktifkan (hanya merespon di grup)' : 'matikan (merespon di grup & private)'} yaa~ (๑>ᴗ<๑)`
+                    text: `Selesai! Mode *Group Only* sekarang sudah Rikka ${status ? 'aktifkan (hanya merespon di grup)' : 'matikan (merespon di grup & private)'} yaa~ (๑>ᴗ<๑)`
                 }, { quoted: m });
             } else if (feature === 'anticall') {
                 await setting.update({ is_anticall: status });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Selesai! Fitur *Anti-Call* sekarang sudah Ryzumi ${status ? 'aktifkan (siapa pun yang menelpon atau video call ke chat pribadi bot akan otomatis diblokir)' : 'matikan (panggilan diizinkan)'} yaa~ (˶˃ ᵕ ˂˶)`
+                    text: `Selesai! Fitur *Anti-Call* sekarang sudah Rikka ${status ? 'aktifkan (siapa pun yang menelpon atau video call ke chat pribadi bot akan otomatis diblokir)' : 'matikan (panggilan diizinkan)'} yaa~ (˶˃ ᵕ ˂˶)`
                 }, { quoted: m });
             }
         }
@@ -111,7 +111,7 @@ export default {
             if (feature === 'welcome') {
                 await group.update({ is_welcome: status });
                 await sock.sendMessage(msgData.remoteJid, {
-                    text: `Horeee! Fitur *welcome* sekarang sudah Ryzumi ${status ? 'aktifkan' : 'matikan'} buat grup ini yaa~ (˶˃ ᵕ ˂˶)`
+                    text: `Horeee! Fitur *welcome* sekarang sudah Rikka ${status ? 'aktifkan' : 'matikan'} buat grup ini yaa~ (˶˃ ᵕ ˂˶)`
                 }, { quoted: m });
             } else if (feature === 'limit') {
                 await group.update({ is_limited: status });

@@ -3,7 +3,7 @@ import { executeAiRequest } from '../../libs/aiModels.js';
 export default {
     command: ['minimax', 'minimaxai'],
     category: 'ai',
-    description: 'Bertanya atau berinteraksi dengan MiniMax AI (Ryzumi Starlette)',
+    description: 'Bertanya atau berinteraksi dengan MiniMax AI (Rikka Inohana)',
     isRegistered: false,
     isLimit: false,
     async execute(sock, m, msgData) {

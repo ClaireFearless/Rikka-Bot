@@ -66,7 +66,7 @@ export default {
 
             if (permission.restricted && !permission.botAdmin) {
                 return msgData.reply(
-                    'Ryzumi harus jadi admin dulu supaya bisa mengubah tema grup yang membatasi edit info grup ya, Kak! (｡•́︿•̀｡)'
+                    'Rikka harus jadi admin dulu supaya bisa mengubah tema grup yang membatasi edit info grup ya, Kak! (｡•́︿•̀｡)'
                 );
             }
 
@@ -96,7 +96,7 @@ export default {
                 return msgData.reply(`Aduhh, gagal Kak~ ${error.message} (｡•́︿•̀｡)`);
             }
             console.error('[group-set-theme] Error:', error);
-            return msgData.reply('Gomen ne... Ryzumi gagal mengubah tema grupnya (╥﹏╥)');
+            return msgData.reply('Gomen ne... Rikka gagal mengubah tema grupnya (╥﹏╥)');
         }
     },
 };

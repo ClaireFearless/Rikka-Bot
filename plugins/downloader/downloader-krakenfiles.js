@@ -20,7 +20,7 @@ export default {
             const { data } = await axios.get(`${config.API_RYZUMI}/api/downloader/kfiles?url=${encodeURIComponent(url)}`);
 
             if (!data || !data.metadata || !data.metadata.download) {
-                throw new Error('Maafin Ryzumi kak, datanya nggak ketemu atau link-nya rusak.. (╥﹏╥)');
+                throw new Error('Maafin Rikka kak, datanya nggak ketemu atau link-nya rusak.. (╥﹏╥)');
             }
 
             const metadata = data.metadata;
@@ -64,7 +64,7 @@ export default {
             console.error('Krakenfiles Downloader Error:', error);
             await msgData.react('❌');
             const errMsg = error.response?.data?.message || error.message;
-            await sock.sendMessage(msgData.remoteJid, { text: `Gawat kak! Ryzumi gagal download: ${errMsg}.. (⊙_⊙)` }, { quoted: m });
+            await sock.sendMessage(msgData.remoteJid, { text: `Gawat kak! Rikka gagal download: ${errMsg}.. (⊙_⊙)` }, { quoted: m });
         }
     }
 };
