@@ -24,7 +24,7 @@ export default {
 
         if (!text) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Sayangku mau tanya apa sama Auto AI Rikka? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau perintah dengan *.autoai <teks>*\nAtau aktifkan Auto AI respon pesan biasa dengan perintah *.enable autogpt* yaa~! (๑>ᴗ<๑)`
+                text: `Uwaaa! Sayangku mau tanya apa sama Auto AI Rikka? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau perintah dengan *.autoai <teks>*\nJangan kirim data sensitif ke Rikka seperti OTP, Password, PIN, dsb yaaa~! (๑>ᴗ<๑)`
             }, { quoted: m });
         }
 
