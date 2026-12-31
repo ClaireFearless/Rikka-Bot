@@ -1,154 +1,90 @@
 ![Banner](assets/images/banner_menu.jpg)
 
-# Ryzumi-WABot V2
+# Rikka Bot 🌸
 
-Ryzumi-WABot V2 adalah asisten bot WhatsApp cerdas yang dibangun menggunakan NodeJS dan *library* `@whiskeysockets/baileys`. Bot ini menggunakan arsitektur *Plugin-Based* yang modern, sangat cepat, teroptimasi untuk lalu lintas pesan tingkat tinggi (High-Traffic), dan ringan untuk dijalankan di perangkat atau server dengan spesifikasi rendah.
+Bot WhatsApp pribadi dengan karakter **Rikka Inohana**, dibuat dengan Node.js dan [Baileys](https://github.com/WhiskeySockets/Baileys). Proyek eksperimen untuk belajar, masih terus dikembangkan.
 
-## Fitur Utama
-- **Arsitektur Modular (Plugins)**: Mudah diperluas dan di-*maintenance*.
-- **Hot-Reload**: Anda bisa mengedit dan menambahkan plugin tanpa harus merestart bot.
-- **Anti-Ban Protection**: Dilengkapi dengan simulasi pengetikan (typing simulator) dan pembatasan kecepatan koneksi agar aman dari *banned* WhatsApp.
-- **Database Terintegrasi**: Menggunakan Sequelize ORM (mendukung SQLite, MySQL, MariaDB).
-- **Fast-Path Event Loop**: Ekstraksi pesan yang dioptimalkan agar tidak "bengong" saat grup sedang ramai.
+> Modifikasi dari [Ryzumi-WABot-V2](https://github.com/ShirokamiRyzen/Ryzumi-WABot-V2) karya **ShirokamiRyzen**.
 
-## Persyaratan Sistem
-- NodeJS versi 18+ (Rekomendasi v20 LTS)
-- RAM minimal 512MB
-- Jaringan internet yang stabil
-- **FFmpeg** (Untuk konversi Audio & Video)
-- **ImageMagick** (Untuk manipulasi gambar dan pembuatan Stiker)
+## ✨ Fitur
 
----
+| Fitur | Contoh | Catatan |
+|---|---|---|
+| Menu banner bertombol | `.menu` | Tombol mungkin tidak tampil di WhatsApp Web |
+| Stiker | `.sticker` | Butuh FFmpeg |
+| Downloader | `.tiktok <link>` | Butuh API key Ryzumi |
+| Ngobrol dengan AI | `.ai halo` | Butuh API key Gemini |
 
-## 🚀 Cara Install & Setup
+Sebagian fitur lain di menu bergantung pada paket API Ryzumi, jadi bisa saja belum aktif.
 
-1. **Install Paket Eksternal (FFmpeg & ImageMagick)**
-   Bot ini membutuhkan *tools* eksternal untuk mengelola file media.
-   
-   *Di Ubuntu/Debian:*
-   ```bash
-   sudo apt-get update
-   sudo apt-get install ffmpeg imagemagick -y
-   ```
-   *Di Windows:*
-   Gunakan [Scoop](https://scoop.sh/) atau unduh manual:
-   ```cmd
-   scoop install ffmpeg imagemagick
-   ```
+## 📦 Kebutuhan
 
-2. **Clone Repositori**
-   ```bash
-   git clone https://github.com/ShirokamiRyzen/Ryzumi-WABot-V2.git
-   cd Ryzumi-WABot-V2
-   ```
+- Node.js 22 LTS atau lebih baru
+- Git, FFmpeg, ImageMagick
+- Satu nomor WhatsApp cadangan untuk bot
 
-2. **Install Dependensi**
-   Pastikan Anda berada di dalam folder bot, lalu jalankan perintah:
-   ```bash
-   npm install
-   ```
+## 🚀 Instalasi (Windows)
 
-3. **Konfigurasi Lingkungan (Environment)**
-   Ubah nama file `.env.example` menjadi `.env`, lalu isi konfigurasinya sesuai kebutuhan Anda (seperti kredensial database dan info pemilik bot).
-   ```bash
-   # Di Linux/Mac
-   cp .env.example .env
-   ```
+```powershell
+winget install -e --id Gyan.FFmpeg
+scoop install imagemagick
 
-4. **Jalankan Bot**
-   Jalankan bot untuk pertama kalinya. Bot akan menampilkan QR Code di layar.
-   ```bash
-   npm start
-   ```
-   *Scan QR Code tersebut menggunakan perangkat WhatsApp Anda melalui menu Tautkan Perangkat (Linked Devices).*
-
----
-
-## 💾 Backup Database Otomatis & Sinkronisasi Nextcloud
-
-Bot ini memiliki fitur pencadangan (backup) database otomatis yang dirancang khusus untuk lingkungan **Docker** (berjalan murni dengan NodeJS, tanpa bergantung pada `mysqldump` eksternal).
-
-### Fitur Utama Backup:
-*   **Pemicu Otomatis (Cron)**: Berjalan setiap hari pada pukul **00:00 (12 malam) WIB** (`Asia/Jakarta`).
-*   **Aman di Docker**: Tidak membutuhkan CLI `mysqldump` eksternal, melainkan menggunakan kueri internal NodeJS.
-*   **Sinkronisasi Cloud**: Otomatis mengunggah file cadangan (`.sql` atau `.sqlite`) ke server **Nextcloud** melalui protokol WebDAV.
-*   **Pembersihan Mandiri (Auto-Clean)**: Menghapus file lokal di dalam container Docker setelah berhasil diunggah ke Nextcloud, guna menghindari penggunaan ruang disk secara berlebih.
-*   **Perintah Manual**: Khusus Owner bot dapat mengetik perintah `.backup` atau `.backupdb` langsung di WhatsApp. Bot akan mencadangkan database secara instan dan mengirimkan berkas `.sql` / `.sqlite` langsung sebagai dokumen WhatsApp.
-
-### Cara Konfigurasi (di `.env`):
-Isi variabel berikut pada file `.env` Anda:
-```env
-NEXTCLOUD_URL="https://nextcloud.kamu.com"  # URL Nextcloud
-NEXTCLOUD_USER="username"                   # Username akun Nextcloud
-NEXTCLOUD_PASSWORD="app-password"           # App Password Nextcloud
-NEXTCLOUD_PATH="RyzumiMD-DB-Backup/"        # Path folder di Nextcloud
+git clone https://github.com/ClaireFearless/Rikka-Bot.git
+cd Rikka-Bot
+npm install
+copy .env.example .env
+notepad .env
 ```
 
----
+Bagian `.env` yang perlu diisi:
 
-## 🛠️ Cara Menambah Fitur / Plugin Baru
+```dotenv
+BOT_NUMBER="628xxxxxxxxxx"
+OWNER_NUMBER="628xxxxxxxxxx"
+BOT_NAME="Rikka Inohana"
+DB_DRIVER="sqlite3"
 
-Ryzumi V2 menggunakan sistem plugin yang sangat mudah dikembangkan. Semua fitur diletakkan di dalam folder `plugins/`. Setiap kali Anda membuat atau mengedit plugin, bot akan secara otomatis memuatnya secara *Hot-Reload* (tanpa perlu direstart).
+# Downloader, search, dll. (https://api.ryzumi.net)
+API_RYZUMI="https://api.ryzumi.net"
+RYZUMI_KEY=""
 
-### Struktur Dasar Plugin
-Buat sebuah file Javascript (misalnya `tool-hello.js`) di dalam folder kategori yang sesuai (contoh: `plugins/tool/`).
+# AI (https://aistudio.google.com)
+OPENAI_BASE_URL="https://generativelanguage.googleapis.com/v1beta/openai"
+OPENAI_API_KEY=""
+AI_AUTO_MODELS="gemini-3.5-flash-lite,gemini-3.1-flash-lite"
+```
+
+Jalankan:
+
+```powershell
+npm start
+```
+
+Scan QR dengan nomor bot lewat **Perangkat Tertaut**, lalu kirim `.daftar` dan `.menu`.
+
+## ⚠️ Perhatian
+
+- Baileys bukan library resmi WhatsApp, jadi nomor bot berisiko diblokir.
+- Jangan commit `.env`, folder `sessions`, atau file database.
+- Jangan kirim data pribadi ke fitur AI. Pada paket gratis, isi chat dapat dipakai Google untuk meningkatkan produknya.
+
+## 🛠️ Menambah Plugin
+
+Buat file di `plugins/<kategori>/`, misalnya `plugins/misc/misc-halo.js`. Plugin dimuat otomatis tanpa restart.
 
 ```javascript
 export default {
-    // 1. Nama perintah (command) yang memicu plugin ini
-    command: ['.hello', '.hai', '.halo'],
-
-    // 2. Kategori untuk ditampilkan di menu
-    category: 'tool',
-
-    // 3. Deskripsi fitur
-    description: 'Menyapa bot Ryzumi',
-
-    // 4. Konfigurasi Akses & Limitasi
-    is_group: false,    // Apakah hanya bisa digunakan di grup?
-    is_private: false,  // Apakah hanya bisa digunakan di private chat?
-    is_owner: false,    // Apakah khusus Owner?
-    is_premium: false,  // Apakah khusus member Premium?
-    is_admin: false,    // Apakah khusus Admin grup?
-    is_botadmin: false, // Apakah bot harus menjadi admin grup?
-    is_registered: true, // Apakah user harus daftar dulu?
-    limit: 1,           // Pengurangan limit setiap kali digunakan
-    cooldown: 5,        // Jeda (cooldown) dalam detik per user
-
-    // 5. Eksekusi Utama
-    async execute(sock, m, msgData, user, group) {
-        // Ekstrak properti dari msgData
-        const { reply, pushName } = msgData;
-
-        // Balas pesan pengguna
-        await reply(`Konbanwa, ${pushName} kak! Ryzumi siap membantu~ (˶˃ ᵕ ˂˶)`);
+    command: ['halo'],
+    category: 'misc',
+    description: 'Menyapa Rikka',
+    async execute(sock, m, msgData) {
+        await msgData.reply(`Halo, ${msgData.pushName} kak!`);
     }
 };
 ```
 
-### Penjelasan Variabel Eksekusi:
-Fungsi `execute` akan menerima 5 parameter utama:
-1. `sock`: Instance langsung dari Baileys socket. Anda bisa menggunakannya untuk kontrol penuh.
-2. `m`: Objek pesan asli mentah dari WhatsApp.
-3. `msgData`: **Adapter Super** bawaan Ryzumi yang merangkum semua fungsi dan properti.
-4. `user`: Objek profil user pengirim dari database.
-5. `group`: Objek profil grup dari database (jika pesan dikirim di grup).
+## 📝 Lisensi dan Kredit
 
-#### Properti `msgData` yang sering digunakan:
-*   `msgData.remoteJid` : ID chat (Grup/Private)
-*   `msgData.senderJid` : ID pengirim pesan
-*   `msgData.pushName`  : Nama kontak pengirim
-*   `msgData.args`      : Array dari argumen (misal: mengetik `.cari anime naruto`, maka `args[0] = 'anime'` dan `args[1] = 'naruto'`).
-*   `msgData.messageContent` : Isi pesan teks lengkap (tanpa awalan).
-*   `msgData.isQuoted`  : Bernilai `true` jika user membalas (*reply*) sebuah pesan.
-*   `msgData.downloadMedia()` : Fungsi async untuk mendownload media dari pesan yang dikirim/dibalas.
-*   `msgData.reply(text)` : Fungsi instan untuk membalas pesan.
-*   `msgData.react(emoji)`: Fungsi instan untuk memberi reaksi pada pesan.
+Source code mengikuti [MIT License](LICENSE), dengan hak cipta asli milik **Ryzumi Network**.
 
----
-
-## 📝 Lisensi
-Distribusi ulang dan penggunaan *source code* ini diizinkan mengikuti ketentuan [MIT License](LICENSE). 
-
-**PENGECUALIAN HAK CIPTA (COPYRIGHT EXCEPTION):**
-Ketentuan lisensi terbuka di atas **TIDAK BERLAKU** untuk semua *asset artwork*, karakter, dan konten visual/suara yang digunakan pada bot ini maupun yang di-*hosting* di server `r1.ryzumi.net`. Seluruh *asset* tersebut memiliki Hak Cipta penuh milik **Ryzumi Network**. Dilarang keras menjiplak, melakukan *tracing*, mereproduksi, atau mencuri *artwork* asli tersebut untuk keperluan bot lain atau komersial tanpa izin tertulis.
+Lisensi tersebut **tidak berlaku** untuk artwork, karakter, serta aset visual dan suara milik Ryzumi Network, termasuk yang di-host di `r1.ryzumi.net`. Aset itu tidak boleh dipakai ulang tanpa izin tertulis.
