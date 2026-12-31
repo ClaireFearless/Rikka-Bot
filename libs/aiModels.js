@@ -99,6 +99,7 @@ export function getEnvPriorityModels() {
 function withEnvPriority(candidates) {
   const envPriority = getEnvPriorityModels();
   if (envPriority.length === 0) return candidates;
+  if (!/ryzumi/.test(config.OPENAI_BASE_URL)) return envPriority;
   return [...envPriority, ...candidates.filter(m => !envPriority.includes(m))];
 }
 
@@ -296,7 +297,7 @@ export async function requestOpenAiSse({ model, messages, tools = null, timeout 
         stream: true
     };
 
-    if (tools && tools.length > 0) {
+        if (tools && tools.length > 0 && /ryzumi/.test(baseURL)) {
         payload.tools = tools;
         payload.tool_choice = 'auto';
     }
@@ -314,7 +315,7 @@ export async function requestOpenAiSse({ model, messages, tools = null, timeout 
         let content = '';
         const toolCallsMap = new Map();
         let buffer = '';
-
+                response.data.setEncoding('utf8');
         response.data.on('data', (chunk) => {
             buffer += chunk.toString('utf-8');
             const lines = buffer.split('\n');
