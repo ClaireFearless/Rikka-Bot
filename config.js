@@ -1,5 +1,26 @@
+import axios from 'axios';
 import dotenv from 'dotenv';
 dotenv.config();
+
+const RYZUMI_KEY = process.env.RYZUMI_KEY;
+const RYZUMI_BASE = `${process.env.API_RYZUMI}/`;
+
+if (RYZUMI_KEY) {
+  axios.interceptors.request.use((req) => {
+    if (req.url?.startsWith(RYZUMI_BASE)) req.headers['x-auth-key'] = RYZUMI_KEY;
+    return req;
+  });
+
+  const fetchAsli = globalThis.fetch;
+  globalThis.fetch = (url, opt = {}) => {
+    if (String(url).startsWith(RYZUMI_BASE)) {
+      const headers = new Headers(opt.headers);
+      headers.set('x-auth-key', RYZUMI_KEY);
+      opt = { ...opt, headers };
+    }
+    return fetchAsli(url, opt);
+  };
+}
 
 const config = {
   // Bot Config
