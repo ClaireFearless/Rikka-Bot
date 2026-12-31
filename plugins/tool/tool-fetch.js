@@ -12,7 +12,7 @@ export default {
         let text = msgData.args[0];
         if (!text) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: 'Uwaaa! URL-nya mana kak? Kasih tahu Ryzumi link yang mau diambil yaa~ (˶˃ ᵕ ˂˶)'
+                text: 'Uwaaa! URL-nya mana kak? Kasih tahu Rikka link yang mau diambil yaa~ (˶˃ ᵕ ˂˶)'
             }, { quoted: m });
         }
 
@@ -165,7 +165,7 @@ export default {
         } catch (error) {
             console.error('Fetch Tool Error:', error);
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi gagal ambil datanya kak: ${error.message || error}.. (╥﹏╥)`
+                text: `Uwaaa gawat! Rikka gagal ambil datanya kak: ${error.message || error}.. (╥﹏╥)`
             }, { quoted: m });
         }
     }

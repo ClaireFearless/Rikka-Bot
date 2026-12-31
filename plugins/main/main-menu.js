@@ -126,7 +126,7 @@ export default {
         const totalCategories = Object.keys(categories).length;
 
         let menuText = `${greeting} ${name}~! (˶˃ ᵕ ˂˶)\n`;
-        menuText += `Aku ${config.BOT_NAME || 'Ryzumi-Bot'}, asisten pribadi kakak~ 🌸✨\n\n`;
+        menuText += `Aku ${config.BOT_NAME || 'Rikka-Bot'}, asisten pribadi kakak~ 🌸✨\n\n`;
 
         menuText += `╭─「 *STATUS KAKAK* 」\n`;
         menuText += `│ 👤 *Nama:* ${name}\n`;

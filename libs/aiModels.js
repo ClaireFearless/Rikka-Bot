@@ -444,7 +444,7 @@ export async function executeAiRequest({
 
         if (!text) {
             const commandTrigger = msgData.commandName || 'ai';
-            const defaultPrompt = `Uwaaa! Sayangku mau tanya apa sama ${pluginName} Ryzumi? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau kirim/balas gambar dengan perintah *.\${commandTrigger} <teks>* yaa~! (๑>ᴗ<๑)`.replace('${commandTrigger}', commandTrigger);
+            const defaultPrompt = `Uwaaa! Kakak mau tanya apa sama ${pluginName} Rikka? (˶˃ ᵕ ˂˶)\n\nSilakan masukkan pertanyaan atau kirim/balas gambar dengan perintah *.\${commandTrigger} <teks>* yaa~! (๑>ᴗ<๑)`.replace('${commandTrigger}', commandTrigger);
             return sock.sendMessage(msgData.remoteJid, {
                 text: customHelp || defaultPrompt
             }, getQuoteOption(msgData, m));
@@ -566,7 +566,7 @@ export async function executeAiRequest({
     } catch (error) {
         console.error(`${pluginName} Plugin Error:`, error);
         await sock.sendMessage(msgData.remoteJid, {
-            text: `Uwaaa gawat! Ryzumi lagi pusing atau ada masalah saat memproses pesan kakak.. (╥﹏╥)\n\n*Error:* ${error.message || 'Internal Server Error'}`
+            text: `Uwaaa gawat! Rikka lagi pusing atau ada masalah saat memproses pesan kakak.. (╥﹏╥)\n\n*Error:* ${error.message || 'Internal Server Error'}`
         }, { quoted: m });
     }
 }

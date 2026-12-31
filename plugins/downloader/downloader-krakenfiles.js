@@ -36,7 +36,7 @@ export default {
             caption += `📂 *Tipe:* ${metadata.type}\n`;
             caption += `👀 *Views:* ${metadata.views}\n`;
             caption += `📥 *Downloads:* ${metadata.downloads}\n\n`;
-            caption += `Sabar ya kak, Ryzumi sedang mendownload filenya buat Kakak~! (˶˃ ᵕ ˂˶)`;
+            caption += `Sabar ya kak, Rikka sedang mendownload filenya buat Kakak~! (˶˃ ᵕ ˂˶)`;
 
             await sock.sendMessage(msgData.remoteJid, { text: caption }, { quoted: m });
 

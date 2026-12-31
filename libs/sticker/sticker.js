@@ -127,7 +127,7 @@ async function writeExif(media, metadata) {
     const img = new webpmux.Image();
     await img.load(media);
     
-    let packname = metadata?.packName || 'Ryzumi Bot';
+    let packname = metadata?.packName || 'Rikka Bot';
     let author = metadata?.packPublish || (metadata?.user || metadata?.msgData ? formatStickerAuthor(metadata.user, metadata.msgData) : 'User');
 
     const json = {

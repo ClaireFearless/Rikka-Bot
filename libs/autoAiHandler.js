@@ -164,7 +164,7 @@ export async function handleAutoAi(sock, m, msgData, user, group, setting, plugi
         } else if (!baseContent && mediaDescription) {
             baseContent = `[Lampiran Media: User melampirkan media ${mediaDescription}]`;
         } else if (!baseContent) {
-            baseContent = 'Halo Ryzumi!';
+            baseContent = 'Halo Rikka!';
         }
 
         // Load local session history
@@ -285,7 +285,7 @@ export async function handleAutoAi(sock, m, msgData, user, group, setting, plugi
 
             if (targetPlugin.isOwner && !user.isOwner) {
                 await sock.sendMessage(msgData.remoteJid, {
-                    text: `Aduuh! Perintah ini khusus untuk Owner Ryzumi kak~ (｡T ω T｡)`
+                    text: `Aduuh! Perintah ini khusus untuk Owner Rikka kak~ (｡T ω T｡)`
                 }, quoteOptions);
                 return;
             }

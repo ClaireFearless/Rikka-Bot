@@ -34,7 +34,7 @@ export default {
 
         if (!userId || !zoneId || !/^\d+$/.test(userId) || !/^\d+$/.test(zoneId)) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Kakak lupa masukin User ID dan Zone ID Mobile Legends-nya yaa? (｡T ω T｡)\n\nContoh:\n• \`.${msgData.commandName} 78636603 2151\`\n• \`.${msgData.commandName} 78636603 (2151)\`\n\nKasih tahu Ryzumi ID & Server-nya yaa~ (˶˃ ᵕ ˂˶)`
+                text: `Uwaaa! Kakak lupa masukin User ID dan Zone ID Mobile Legends-nya yaa? (｡T ω T｡)\n\nContoh:\n• \`.${msgData.commandName} 78636603 2151\`\n• \`.${msgData.commandName} 78636603 (2151)\`\n\nKasih tahu Rikka ID & Server-nya yaa~ (˶˃ ᵕ ˂˶)`
             }, { quoted: m });
         }
 
@@ -50,7 +50,7 @@ export default {
             if (!result?.status || !result?.data) {
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Maafin Ryzumi kak, data akun ML dengan ID \`${userId} (${zoneId})\` nggak ketemu.. Cek lagi ID dan Zone ID-nya yaa~ (｡T ω T｡)`
+                    text: `Maafin Rikka kak, data akun ML dengan ID \`${userId} (${zoneId})\` nggak ketemu.. Cek lagi ID dan Zone ID-nya yaa~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 

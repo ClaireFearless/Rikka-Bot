@@ -43,7 +43,7 @@ export default {
                 const errMsg = result?.error || result?.message || result?.msg || 'Gagal melakukan aktivasi akun.';
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Aduuh gawat! Ryzumi gagal memproses aktivasi Alight Motion kak.. (╥﹏╥)\n\n*Email:* \`${email}\`\n*Pesan Error:* ${errMsg}`
+                    text: `Aduuh gawat! Rikka gagal memproses aktivasi Alight Motion kak.. (╥﹏╥)\n\n*Email:* \`${email}\`\n*Pesan Error:* ${errMsg}`
                 }, { quoted: m });
             }
 
@@ -100,7 +100,7 @@ Horeee! Silakan ikuti petunjuk di atas yaa kak~ (๑>ᴗ<๑)
 
             const errMsg = error.response?.data?.error || error.response?.data?.message || error.message || 'Internal Server Error';
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi lagi ada masalah pas mau aktivasi akun Alight Motion kak.. (╥﹏╥)\n\n*Error:* ${errMsg}\n\nCoba lagi nanti yaa kakak~`
+                text: `Uwaaa gawat! Rikka lagi ada masalah pas mau aktivasi akun Alight Motion kak.. (╥﹏╥)\n\n*Error:* ${errMsg}\n\nCoba lagi nanti yaa kakak~`
             }, { quoted: m });
         }
     }

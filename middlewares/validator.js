@@ -22,7 +22,7 @@ export const validatePlugin = async (sock, m, msgData, user, group, plugin, sett
         if (plugin.isRegistered && !user.is_registered && !user.isOwner) {
             await sendReplyButtons(sock, msgData.remoteJid, {
                 body: config.RYZUMI_MSG_REGISTER,
-                footer: config.BOT_NAME || 'Ryzumi Bot',
+                footer: config.BOT_NAME || 'Rikka Bot',
                 buttons: [{ id: '.daftar', text: 'Daftar Sekarang ✨' }]
             }, { quoted: m });
             return false;

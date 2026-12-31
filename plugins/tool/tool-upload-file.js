@@ -12,7 +12,7 @@ export default {
 
         if (!buffer) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Kakak manis~ (˶˃ ᵕ ˂˶) Kirim atau balas berkas apa saja (gambar/video/audio/dokumen/stiker) dengan perintah *.upload* biar Ryzumi buatkan link-nya yaa! (๑>ᴗ<๑)`
+                text: `Kakak manis~ (˶˃ ᵕ ˂˶) Kirim atau balas berkas apa saja (gambar/video/audio/dokumen/stiker) dengan perintah *.upload* biar Rikka buatkan link-nya yaa! (๑>ᴗ<๑)`
             }, { quoted: m });
         }
 
@@ -31,7 +31,7 @@ export default {
 
             await sendCtaButtons(sock, msgData.remoteJid, {
                 body: responseText,
-                footer: msgData.config?.BOT_NAME || 'Ryzumi Bot',
+                footer: msgData.config?.BOT_NAME || 'Rikka Bot',
                 buttons: [
                     { type: 'cta_copy', text: 'Salin URL', code: result.url },
                     { type: 'cta_url', text: 'Buka URL', url: result.url }
@@ -42,7 +42,7 @@ export default {
             console.error('Upload Tool Error:', error);
             await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Aduuh gawat! Ryzumi gagal mengunggah berkasnya kak: ${error.message}.. (╥﹏╥)`
+                text: `Aduuh gawat! Rikka gagal mengunggah berkasnya kak: ${error.message}.. (╥﹏╥)`
             }, { quoted: m });
         }
     }

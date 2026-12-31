@@ -141,7 +141,7 @@ export default {
             await msgData.react('⏳');
 
             const exifData = {
-                packName: config.BOT_NAME || 'Ryzumi Bot',
+                packName: config.BOT_NAME || 'Rikka Bot',
                 packPublish: formatStickerAuthor(user, msgData)
             };
 

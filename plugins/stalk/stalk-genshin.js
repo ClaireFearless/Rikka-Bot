@@ -34,7 +34,7 @@ export default {
 
         if (!uid || !/^\d+$/.test(uid)) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Kakak lupa masukin UID Genshin Impact-nya yaa? (｡T ω T｡)\n\nContoh: \`.${msgData.commandName} 819226311\`\n\nKasih tahu Ryzumi UID-nya biar bisa dicek yaa~ (˶˃ ᵕ ˂˶)`
+                text: `Uwaaa! Kakak lupa masukin UID Genshin Impact-nya yaa? (｡T ω T｡)\n\nContoh: \`.${msgData.commandName} 819226311\`\n\nKasih tahu Rikka UID-nya biar bisa dicek yaa~ (˶˃ ᵕ ˂˶)`
             }, { quoted: m });
         }
 

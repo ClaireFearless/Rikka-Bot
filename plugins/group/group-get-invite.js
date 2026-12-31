@@ -13,7 +13,7 @@ const plugin = {
             const response = `Ini link grupnya, Kakak~ (๑>ᴗ<๑)\n\n${inviteUrl}`;
             await sendCtaButtons(sock, msgData.remoteJid, {
                 body: response,
-                footer: msgData.config?.BOT_NAME || 'Ryzumi Bot',
+                footer: msgData.config?.BOT_NAME || 'Rikka Bot',
                 buttons: [
                     { type: 'cta_copy', text: 'Salin Link Grup', code: inviteUrl },
                     { type: 'cta_url', text: 'Buka Link Grup', url: inviteUrl }

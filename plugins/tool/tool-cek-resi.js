@@ -12,7 +12,7 @@ export default {
 
         if (!noResi) {
             return sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa! Kakak lupa masukin nomor resinya ya? (｡T ω T｡)\n\nContoh: \`.${msgData.commandName} SPXID067020403716\`\n\nJangan lupa kasih tau Ryzumi nomornya yaa~ (๑>ᴗ<๑)`
+                text: `Uwaaa! Kakak lupa masukin nomor resinya ya? (｡T ω T｡)\n\nContoh: \`.${msgData.commandName} SPXID067020403716\`\n\nJangan lupa kasih tau Rikka nomornya yaa~ (๑>ᴗ<๑)`
             }, { quoted: m });
         }
 
@@ -30,7 +30,7 @@ export default {
             if (!data || (!data.resi && !data.noResi)) {
                 await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
                 return sock.sendMessage(msgData.remoteJid, {
-                    text: `Uwaaa! Ryzumi nggak nemu resinya kak.. Coba cek lagi yaa~ (｡T ω T｡)`
+                    text: `Uwaaa! Rikka nggak nemu resinya kak.. Coba cek lagi yaa~ (｡T ω T｡)`
                 }, { quoted: m });
             }
 
@@ -67,7 +67,7 @@ Horeee! Itu tadi status paket kakak~ Semoga cepet sampe yaa! (๑>ᴗ<๑)
             console.error('Cek Resi Error:', error);
             await sock.sendMessage(msgData.remoteJid, { react: { text: '❌', key: m.key } });
             await sock.sendMessage(msgData.remoteJid, {
-                text: `Uwaaa gawat! Ryzumi lagi ada masalah pas mau cek resinya kak.. (╥﹏╥)\n\nCoba lagi nanti yaa~`
+                text: `Uwaaa gawat! Rikka lagi ada masalah pas mau cek resinya kak.. (╥﹏╥)\n\nCoba lagi nanti yaa~`
             }, { quoted: m });
         }
     }

@@ -30,7 +30,7 @@ export default {
             });
 
             if (!data || !data.success || !data.link) {
-                throw new Error(data.message || 'Yahhh... Link download Spotify-nya nggak ketemu di server Ryzumi (╥﹏╥)');
+                throw new Error(data.message || 'Yahhh... Link download Spotify-nya nggak ketemu di server Rikka (╥﹏╥)');
             }
 
             const { metadata, link, coverUrl } = data;
@@ -47,7 +47,7 @@ export default {
                 `👤 *Artis:* ${artists}\n` +
                 `💿 *Album:* ${album}\n` +
                 `📅 *Rilis:* ${releaseDate}\n\n` +
-                `Sabar ya kak, Ryzumi sedang mengirimkan audionya... ✨ (˶˃ ᵕ ˂˶)`;
+                `Sabar ya kak, Rikka sedang mengirimkan audionya... ✨ (˶˃ ᵕ ˂˶)`;
 
             // Kirim cover album beserta informasi metadata lagu
             if (cover) {
@@ -72,7 +72,7 @@ export default {
             console.error('Spotify Downloader Error:', error);
             await msgData.react('❌');
             const errMsg = error.response?.data?.message || error.message;
-            await msgData.reply(`Gawat kak! Ryzumi gagal download dari Spotify: ${errMsg}.. (╥﹏╥)`);
+            await msgData.reply(`Gawat kak! Rikka gagal download dari Spotify: ${errMsg}.. (╥﹏╥)`);
         }
     }
 };
